@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#efe9ff"/>
+  <g fill="#b196ff" opacity=".35">
+    <circle cx="90" cy="80" r="40"/><circle cx="720" cy="420" r="60"/><rect x="620" y="40" width="80" height="80" rx="20" transform="rotate(14 660 80)"/>
+  </g>
+  <rect x="160" y="110" width="480" height="280" rx="28" fill="#111212"/>
+  <text x="400" y="200" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="22" letter-spacing="6" fill="#b196ff">HACKATHON</text>
+  <text x="400" y="270" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" fill="#fff">48h · build</text>
+  <text x="400" y="340" text-anchor="middle" font-family="'DM Mono', ui-monospace, monospace" font-size="18" fill="#9a9da6">placeholder photo</text>
+</svg>

@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/* Screens tall enough for extra decoration (used by the project code cards). */
+@custom-variant tall (@media (min-height: 780px));
+
+/* ------------------------------------------------------------------
+   Design tokens — derived from the reference: white surface, near-black
+   ink, mono labels, handwritten accents and a few playful sticker colors.
+------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-hand: "Just Me Again Down Here", "Comic Sans MS", cursive;
+  --font-display: "Titan One", "Inter", sans-serif; /* hero name + footer wordmark only */
+
+  --color-ink: #111212;
+  --color-ink-soft: #454747;
+  --color-muted: #767777;
+  --color-line: #e2e2e2;
+  --color-paper: #ffffff;
+  --color-cloud: #f1f2f3;
+  --color-sky: #36c5f0;
+  --color-sky-soft: #a4e5f8;
+  --color-sun: #ecb22e;
+  --color-note: #f8f47c;
+  --color-rose: #e01e5a;
+  --color-pink: #fabed1;
+  --color-mint: #2fbc81;
+  --color-mint-soft: #a1dfc5;
+  --color-lilac: #b196ff;
+  --color-coral: #ff7373;
+}
+
+/* Square-grid background. Change the color or cell size here. */
+:root {
+  --grid-line: #efefef;
+  --grid-size: 125px;
+  --grid-lines: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+}
+@media (max-width: 640px) {
+  :root {
+    --grid-size: 90px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    background-image: var(--grid-lines);
+    background-size: var(--grid-size) var(--grid-size);
+    background-position: -1px -1px;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  section[id] {
+    scroll-margin-top: 24px;
+  }}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer utilities {
+  .label-mono {
+    @apply font-mono text-[13px] uppercase tracking-[0.08em];
+  }
+  .heading-tight {
+    letter-spacing: -0.045em;
+    line-height: 0.92;
+  }
+  /* Faint square grid, shared by the page and the canvas */
+  .line-grid {
+    background-image: var(--grid-lines);
+    background-size: var(--grid-size) var(--grid-size);
+  }
+  /* Infinite horizontal marquee (testimonials). The track holds the list
+     twice and slides by half its width, so the loop is seamless. */
+  .marquee {
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    gap: 1.5rem;
+    padding-inline: 0.75rem;
+    animation: marquee var(--marquee-duration, 60s) linear infinite;
+  }
+  .marquee:hover .marquee-track,
+  .marquee:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee {
+      overflow-x: auto;
+    }
+    .marquee-track {
+      animation: none;
+    }
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}
+
+/* Footer wordmark: each letter floats gently; a hovered letter lifts and zooms. */
+.wobble-char {
+  display: inline-block;
+  animation: float-wobble 4.8s ease-in-out infinite;
+}
+.wobble-char:nth-child(odd) {
+  animation-duration: 5.4s;
+}
+.wobble-char:nth-child(even) {
+  animation-duration: 4.1s;
+}
+.wobble-inner {
+  display: inline-block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wobble-inner:hover {
+  transform: translateY(-0.08em) rotate(-3deg) scale(1.18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wobble-char {
+    animation: none;
+  }
+}
+@keyframes float-wobble {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-0.04em) rotate(-1.5deg);
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    /* Half the track = one full copy of the list (gap included via padding). */
+    transform: translateX(-50%);
+  }
+}
